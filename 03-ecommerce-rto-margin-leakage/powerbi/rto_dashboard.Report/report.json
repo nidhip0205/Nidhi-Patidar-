@@ -1,0 +1,125 @@
+{
+ "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0}",
+ "layoutOptimization": 0,
+ "sections": [
+  {
+   "name": "main",
+   "displayName": "RTO & Margin Leakage",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 8,
+     "z": 0,
+     "width": 405,
+     "height": 70,
+     "config": "{\"name\": \"665a1603ed9f4a638dc4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 8, \"z\": 0, \"width\": 405, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.city_tier\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"city_tier\"}, \"Name\": \"ecommerce_orders.city_tier\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 436,
+     "y": 8,
+     "z": 1,
+     "width": 405,
+     "height": 70,
+     "config": "{\"name\": \"6da87359ad3843eb94b5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 436, \"y\": 8, \"z\": 1, \"width\": 405, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.payment_mode\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"payment_mode\"}, \"Name\": \"ecommerce_orders.payment_mode\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 856,
+     "y": 8,
+     "z": 2,
+     "width": 405,
+     "height": 70,
+     "config": "{\"name\": \"81d109364c32466f97e6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 8, \"z\": 2, \"width\": 405, \"height\": 70}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.category\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"category\"}, \"Name\": \"ecommerce_orders.category\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 86,
+     "z": 3,
+     "width": 240,
+     "height": 95,
+     "config": "{\"name\": \"9018b31f21ee44778e6b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 86, \"z\": 3, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.Gross GMV (Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Gross GMV (Cr)\"}, \"Name\": \"ecommerce_orders.Gross GMV (Cr)\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 267,
+     "y": 86,
+     "z": 4,
+     "width": 240,
+     "height": 95,
+     "config": "{\"name\": \"f4fe7908808e41d2b5ac\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 267, \"y\": 86, \"z\": 4, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.Net Realized Revenue (Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Realized Revenue (Cr)\"}, \"Name\": \"ecommerce_orders.Net Realized Revenue (Cr)\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 518,
+     "y": 86,
+     "z": 5,
+     "width": 240,
+     "height": 95,
+     "config": "{\"name\": \"2c58e7aaf016494a8a9a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 518, \"y\": 86, \"z\": 5, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.RTO Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"RTO Rate %\"}, \"Name\": \"ecommerce_orders.RTO Rate %\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 769,
+     "y": 86,
+     "z": 6,
+     "width": 240,
+     "height": 95,
+     "config": "{\"name\": \"24fa0bd079bf46d6acc7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 769, \"y\": 86, \"z\": 6, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.RTO Logistics Loss (Lakhs)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"RTO Logistics Loss (Lakhs)\"}, \"Name\": \"ecommerce_orders.RTO Logistics Loss (Lakhs)\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1020,
+     "y": 86,
+     "z": 7,
+     "width": 240,
+     "height": 95,
+     "config": "{\"name\": \"1647a5b433dd43448f17\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 86, \"z\": 7, \"width\": 240, \"height\": 95}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.Net Contribution Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Contribution Margin %\"}, \"Name\": \"ecommerce_orders.Net Contribution Margin %\"}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 192,
+     "z": 8,
+     "width": 414,
+     "height": 260,
+     "config": "{\"name\": \"81517634622c4cbfa11c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 192, \"z\": 8, \"width\": 414, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"ecommerce_orders.city_tier\"}], \"Series\": [{\"queryRef\": \"ecommerce_orders.Payment Bucket\"}], \"Y\": [{\"queryRef\": \"ecommerce_orders.RTO Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"city_tier\"}, \"Name\": \"ecommerce_orders.city_tier\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Payment Bucket\"}, \"Name\": \"ecommerce_orders.Payment Bucket\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"RTO Rate %\"}, \"Name\": \"ecommerce_orders.RTO Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'RTO % by City Tier: COD vs Prepaid'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 438,
+     "y": 192,
+     "z": 9,
+     "width": 414,
+     "height": 260,
+     "config": "{\"name\": \"d44e0f0824834786ae22\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 438, \"y\": 192, \"z\": 9, \"width\": 414, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"ecommerce_orders.category\"}], \"Y\": [{\"queryRef\": \"ecommerce_orders.Net Contribution Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"category\"}, \"Name\": \"ecommerce_orders.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Contribution Margin %\"}, \"Name\": \"ecommerce_orders.Net Contribution Margin %\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Contribution Margin %\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Margin % by Category'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 860,
+     "y": 192,
+     "z": 10,
+     "width": 404,
+     "height": 260,
+     "config": "{\"name\": \"d649d4ba08194ff08c42\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 860, \"y\": 192, \"z\": 10, \"width\": 404, \"height\": 260}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"ecommerce_orders.Month\"}], \"Y\": [{\"queryRef\": \"ecommerce_orders.RTO Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Month\"}, \"Name\": \"ecommerce_orders.Month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"RTO Rate %\"}, \"Name\": \"ecommerce_orders.RTO Rate %\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Month\"}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Monthly RTO %'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 462,
+     "z": 11,
+     "width": 1248,
+     "height": 245,
+     "config": "{\"name\": \"d7172d61292a4a49a622\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 462, \"z\": 11, \"width\": 1248, \"height\": 245}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"ecommerce_orders.category\"}, {\"queryRef\": \"ecommerce_orders.Total Orders\"}, {\"queryRef\": \"ecommerce_orders.RTO Rate %\"}, {\"queryRef\": \"ecommerce_orders.Net Realized Revenue (Cr)\"}, {\"queryRef\": \"ecommerce_orders.Net Contribution Margin %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"e\", \"Entity\": \"ecommerce_orders\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"category\"}, \"Name\": \"ecommerce_orders.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Total Orders\"}, \"Name\": \"ecommerce_orders.Total Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"RTO Rate %\"}, \"Name\": \"ecommerce_orders.RTO Rate %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Realized Revenue (Cr)\"}, \"Name\": \"ecommerce_orders.Net Realized Revenue (Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"e\"}}, \"Property\": \"Net Contribution Margin %\"}, \"Name\": \"ecommerce_orders.Net Contribution Margin %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category Unit Economics'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  }
+ ]
+}

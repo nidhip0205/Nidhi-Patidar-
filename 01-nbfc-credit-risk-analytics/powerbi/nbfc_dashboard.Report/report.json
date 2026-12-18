@@ -1,0 +1,165 @@
+{
+ "config": "{\"version\": \"5.43\", \"activeSectionIndex\": 0}",
+ "layoutOptimization": 0,
+ "sections": [
+  {
+   "name": "p0",
+   "displayName": "Executive Risk Overview",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 16,
+     "z": 0,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"9907ec9e554949e096ce\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.Total Disbursed (Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Total Disbursed (Cr)\"}, \"Name\": \"fact_loans.Total Disbursed (Cr)\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 267,
+     "y": 16,
+     "z": 1,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"15eff3911962470790f4\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 267, \"y\": 16, \"z\": 1, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.PAR 30+ %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"PAR 30+ %\"}, \"Name\": \"fact_loans.PAR 30+ %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 518,
+     "y": 16,
+     "z": 2,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"01c384a2b775454d92cd\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 518, \"y\": 16, \"z\": 2, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 769,
+     "y": 16,
+     "z": 3,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"60e7f89b1fa9486d9f05\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 769, \"y\": 16, \"z\": 3, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.Estimated Credit Loss (Cr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Estimated Credit Loss (Cr)\"}, \"Name\": \"fact_loans.Estimated Credit Loss (Cr)\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 1020,
+     "y": 16,
+     "z": 4,
+     "width": 240,
+     "height": 110,
+     "config": "{\"name\": \"ac666d21c77f46dda8c3\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1020, \"y\": 16, \"z\": 4, \"width\": 240, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.Weighted Avg Yield %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Weighted Avg Yield %\"}, \"Name\": \"fact_loans.Weighted Avg Yield %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 140,
+     "z": 5,
+     "width": 620,
+     "height": 564,
+     "config": "{\"name\": \"33afb80e751e4e6887c2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 140, \"z\": 5, \"width\": 620, \"height\": 564}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_quarter.origination_quarter\"}], \"Y\": [{\"queryRef\": \"fact_loans.PAR 30+ %\"}, {\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"origination_quarter\"}, \"Name\": \"dim_quarter.origination_quarter\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"PAR 30+ %\"}, \"Name\": \"fact_loans.PAR 30+ %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_quarter\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Vintage Quarter Trend'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 648,
+     "y": 140,
+     "z": 6,
+     "width": 616,
+     "height": 564,
+     "config": "{\"name\": \"3db21205746d46b18e7b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 140, \"z\": 6, \"width\": 616, \"height\": 564}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_geography.state\"}], \"Y\": [{\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"state\"}, \"Name\": \"dim_geography.state\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Gross NPA %\"}}}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Gross NPA % by State'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "p1",
+   "displayName": "Underwriting & Concentration",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 16,
+     "z": 0,
+     "width": 620,
+     "height": 340,
+     "config": "{\"name\": \"df386855fb8b4918815c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 620, \"height\": 340}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_cibil_band.cibil_band\"}], \"Y\": [{\"queryRef\": \"fact_loans.Total Disbursed (Cr)\"}], \"Y2\": [{\"queryRef\": \"fact_loans.Share of NPA Principal %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cibil_band\"}, \"Name\": \"dim_cibil_band.cibil_band\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Total Disbursed (Cr)\"}, \"Name\": \"fact_loans.Total Disbursed (Cr)\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Share of NPA Principal %\"}, \"Name\": \"fact_loans.Share of NPA Principal %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_cibil_band\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CIBIL: Exposure vs NPA Share'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 648,
+     "y": 16,
+     "z": 1,
+     "width": 616,
+     "height": 340,
+     "config": "{\"name\": \"64212c20481a458c9d25\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 16, \"z\": 1, \"width\": 616, \"height\": 340}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"dim_cibil_band.cibil_band\"}], \"Columns\": [{\"queryRef\": \"dim_dti_tier.dti_tier\"}], \"Values\": [{\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cibil_band\"}, \"Name\": \"dim_cibil_band.cibil_band\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"dti_tier\"}, \"Name\": \"dim_dti_tier.dti_tier\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_cibil_band\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_dti_tier\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CIBIL x DTI Stress Matrix'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 370,
+     "z": 2,
+     "width": 620,
+     "height": 334,
+     "config": "{\"name\": \"9c3f146883d744a1b720\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 370, \"z\": 2, \"width\": 620, \"height\": 334}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_loans.employment_type\"}], \"Y\": [{\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"employment_type\"}, \"Name\": \"fact_loans.employment_type\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gross NPA %\"}}}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'NPA % by Employment Type'\"}}}}}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 648,
+     "y": 370,
+     "z": 3,
+     "width": 616,
+     "height": 334,
+     "config": "{\"name\": \"57568eb5eb504bafb6fe\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 370, \"z\": 3, \"width\": 616, \"height\": 334}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_loans.loan_purpose\"}], \"Y\": [{\"queryRef\": \"fact_loans.Gross NPA %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"loan_purpose\"}, \"Name\": \"fact_loans.loan_purpose\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gross NPA %\"}, \"Name\": \"fact_loans.Gross NPA %\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Gross NPA %\"}}}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'NPA % by Loan Purpose'\"}}}}}]}}}",
+     "filters": "[]"
+    }
+   ]
+  },
+  {
+   "name": "p2",
+   "displayName": "Collection Watchlist",
+   "displayOption": 1,
+   "width": 1280,
+   "height": 720,
+   "config": "{}",
+   "filters": "[]",
+   "visualContainers": [
+    {
+     "x": 16,
+     "y": 16,
+     "z": 0,
+     "width": 400,
+     "height": 80,
+     "config": "{\"name\": \"58e1384975974a36ae63\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 16, \"z\": 0, \"width\": 400, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_geography.state\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"state\"}, \"Name\": \"dim_geography.state\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_geography\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 428,
+     "y": 16,
+     "z": 1,
+     "width": 400,
+     "height": 80,
+     "config": "{\"name\": \"4e0147ae9b1e4a8aae32\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 428, \"y\": 16, \"z\": 1, \"width\": 400, \"height\": 80}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_cibil_band.cibil_band\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cibil_band\"}, \"Name\": \"dim_cibil_band.cibil_band\"}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_cibil_band\", \"Type\": 0}]}}}",
+     "filters": "[]"
+    },
+    {
+     "x": 16,
+     "y": 110,
+     "z": 2,
+     "width": 1248,
+     "height": 594,
+     "config": "{\"name\": \"425f49973a0a41ac9d1e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 16, \"y\": 110, \"z\": 2, \"width\": 1248, \"height\": 594}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_loans.loan_id\"}, {\"queryRef\": \"fact_loans.borrower_id\"}, {\"queryRef\": \"dim_geography.state\"}, {\"queryRef\": \"dim_cibil_band.cibil_band\"}, {\"queryRef\": \"fact_loans.loan_amount_inr\"}, {\"queryRef\": \"fact_loans.max_dpd\"}, {\"queryRef\": \"fact_loans.dti_pct\"}]}, \"prototypeQuery\": {\"Version\": 2, \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"loan_id\"}, \"Name\": \"fact_loans.loan_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"borrower_id\"}, \"Name\": \"fact_loans.borrower_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"state\"}, \"Name\": \"dim_geography.state\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"cibil_band\"}, \"Name\": \"dim_cibil_band.cibil_band\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"loan_amount_inr\"}, \"Name\": \"fact_loans.loan_amount_inr\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"max_dpd\"}, \"Name\": \"fact_loans.max_dpd\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"dti_pct\"}, \"Name\": \"fact_loans.dti_pct\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"loan_amount_inr\"}}}], \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_loans\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_geography\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_cibil_band\", \"Type\": 0}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'31-89 DPD Accounts (by exposure)'\"}}}}}]}}}",
+     "filters": "[{\"name\": \"f1\", \"type\": \"Categorical\", \"expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"fact_loans\"}}, \"Property\": \"loan_status\"}}, \"filter\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_loans\", \"Type\": 0}], \"Where\": [{\"Condition\": {\"In\": {\"Expressions\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"loan_status\"}}], \"Values\": [[{\"Literal\": {\"Value\": \"'Delinquent (31-89 DPD)'\"}}]]}}}]}}]"
+    }
+   ]
+  }
+ ]
+}

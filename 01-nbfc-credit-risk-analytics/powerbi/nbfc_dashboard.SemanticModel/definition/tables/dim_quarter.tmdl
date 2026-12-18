@@ -1,0 +1,17 @@
+table dim_quarter
+
+	column origination_quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origination_quarter
+		sortByColumn: quarter_index
+
+	column quarter_index
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: quarter_index
+
+	partition dim_quarter = m
+		mode: import
+		source =
+				#table(type table [origination_quarter = text, quarter_index = Int64.Type], {{"2024-Q1", 1}, {"2024-Q2", 2}, {"2024-Q3", 3}, {"2024-Q4", 4}, {"2025-Q1", 5}, {"2025-Q2", 6}})

@@ -1,0 +1,16 @@
+relationship r_cibil_band
+	fromColumn: fact_loans.cibil_band
+	toColumn: dim_cibil_band.cibil_band
+
+relationship r_dti_tier
+	fromColumn: fact_loans.dti_tier
+	toColumn: dim_dti_tier.dti_tier
+
+relationship r_state
+	fromColumn: fact_loans.state
+	toColumn: dim_geography.state
+
+relationship r_origination_quarter
+	fromColumn: fact_loans.origination_quarter
+	toColumn: dim_quarter.origination_quarter
+

@@ -1,0 +1,16 @@
+table dim_geography
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_geography = m
+		mode: import
+		source =
+				#table(type table [state = text, region = text], {{"Delhi NCR", "North"}, {"Rajasthan", "North"}, {"Uttar Pradesh", "North"}, {"Gujarat", "West"}, {"Maharashtra", "West"}, {"Madhya Pradesh", "Central"}, {"Karnataka", "South"}, {"Tamil Nadu", "South"}})

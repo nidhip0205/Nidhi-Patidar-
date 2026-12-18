@@ -1,0 +1,17 @@
+table dim_cibil_band
+
+	column cibil_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cibil_band
+		sortByColumn: risk_order
+
+	column risk_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: risk_order
+
+	partition dim_cibil_band = m
+		mode: import
+		source =
+				#table(type table [cibil_band = text, risk_order = Int64.Type], {{"750+ (Prime)", 1}, {"680-749 (Near-Prime)", 2}, {"600-679 (Subprime)", 3}, {"<600 (High Risk)", 4}})

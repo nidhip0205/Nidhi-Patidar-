@@ -1,0 +1,17 @@
+table dim_dti_tier
+
+	column dti_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dti_tier
+		sortByColumn: tier_order
+
+	column tier_order
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tier_order
+
+	partition dim_dti_tier = m
+		mode: import
+		source =
+				#table(type table [dti_tier = text, tier_order = Int64.Type], {{"<=35% Healthy", 1}, {"36-50% Moderate", 2}, {">50% Stressed", 3}})

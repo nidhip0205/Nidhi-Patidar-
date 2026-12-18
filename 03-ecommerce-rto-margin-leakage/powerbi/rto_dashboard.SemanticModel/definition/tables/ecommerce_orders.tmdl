@@ -1,0 +1,157 @@
+table ecommerce_orders
+
+	measure 'Gross GMV (Cr)' =
+			DIVIDE(SUM(ecommerce_orders[gross_amount_inr]), 10000000, 0)
+		formatString: #,0.00
+
+	measure 'Net Realized Revenue (Cr)' =
+			DIVIDE(
+			    CALCULATE(
+			        SUMX(ecommerce_orders, ecommerce_orders[gross_amount_inr] - ecommerce_orders[discount_inr]),
+			        ecommerce_orders[order_status] = "Delivered"
+			    ),
+			    10000000,
+			    0
+			)
+		formatString: #,0.00
+
+	measure 'RTO Rate %' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(ecommerce_orders), ecommerce_orders[order_status] = "RTO"),
+			    COUNTROWS(ecommerce_orders),
+			    0
+			)
+		formatString: 0.00%
+
+	measure 'RTO Logistics Loss (Lakhs)' =
+			DIVIDE(
+			    CALCULATE(
+			        SUMX(ecommerce_orders, ecommerce_orders[shipping_cost_inr] + ecommerce_orders[rto_reverse_cost_inr]),
+			        ecommerce_orders[order_status] = "RTO"
+			    ),
+			    100000,
+			    0
+			)
+		formatString: #,0.00
+
+	measure 'Net Contribution Margin %' =
+			VAR NetMargin =
+			    SUMX(
+			        ecommerce_orders,
+			        IF(
+			            ecommerce_orders[order_status] = "Delivered",
+			            ecommerce_orders[gross_amount_inr] - ecommerce_orders[discount_inr] - ecommerce_orders[cogs_inr] - ecommerce_orders[shipping_cost_inr],
+			            -(ecommerce_orders[shipping_cost_inr] + ecommerce_orders[rto_reverse_cost_inr])
+			        )
+			    )
+			VAR NetRev =
+			    CALCULATE(
+			        SUMX(ecommerce_orders, ecommerce_orders[gross_amount_inr] - ecommerce_orders[discount_inr]),
+			        ecommerce_orders[order_status] = "Delivered"
+			    )
+			RETURN
+			DIVIDE(NetMargin, NetRev, 0)
+		formatString: 0.00%
+
+	measure 'COD RTO Rate %' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(ecommerce_orders), ecommerce_orders[order_status] = "RTO", ecommerce_orders[Payment Bucket] = "COD"),
+			    CALCULATE(COUNTROWS(ecommerce_orders), ecommerce_orders[Payment Bucket] = "COD"),
+			    0
+			)
+		formatString: 0.00%
+
+	measure 'Prepaid RTO Rate %' =
+			DIVIDE(
+			    CALCULATE(COUNTROWS(ecommerce_orders), ecommerce_orders[order_status] = "RTO", ecommerce_orders[Payment Bucket] = "Prepaid"),
+			    CALCULATE(COUNTROWS(ecommerce_orders), ecommerce_orders[Payment Bucket] = "Prepaid"),
+			    0
+			)
+		formatString: 0.00%
+
+	measure 'Total Orders' =
+			COUNTROWS(ecommerce_orders)
+		formatString: #,0
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column order_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column cohort_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column city_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: city_tier
+
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+
+	column payment_mode
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_mode
+
+	column gross_amount_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: gross_amount_inr
+
+	column discount_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: discount_inr
+
+	column cogs_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: cogs_inr
+
+	column shipping_cost_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: shipping_cost_inr
+
+	column rto_reverse_cost_inr
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: rto_reverse_cost_inr
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column 'Payment Bucket' = IF(ecommerce_orders[payment_mode] = "COD", "COD", "Prepaid")
+		dataType: string
+		summarizeBy: none
+
+	column Month = FORMAT(ecommerce_orders[order_date], "YYYY-MM")
+		dataType: string
+		summarizeBy: none
+
+	partition ecommerce_orders = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(CsvPath), [Delimiter=",", Encoding=65001]),
+				 Head = Table.PromoteHeaders(Source),
+				 Typed = Table.TransformColumnTypes(Head, {{"order_id", type text}, {"customer_id", type text}, {"order_date", type date}, {"cohort_month", type text}, {"city_tier", type text}, {"category", type text}, {"payment_mode", type text}, {"gross_amount_inr", Int64.Type}, {"discount_inr", Int64.Type}, {"cogs_inr", Int64.Type}, {"shipping_cost_inr", Int64.Type}, {"rto_reverse_cost_inr", Int64.Type}, {"order_status", type text}}, "en-US")
+				in
+				 Typed

@@ -1,0 +1,150 @@
+table fact_loans
+
+	measure 'Total Disbursed (Cr)' =
+			DIVIDE(SUM(fact_loans[loan_amount_inr]), 10000000, 0)
+		formatString: #,0.00
+
+	measure 'PAR 30+ %' =
+			VAR ParPrincipal =
+			    CALCULATE(
+			        SUM(fact_loans[loan_amount_inr]),
+			        fact_loans[max_dpd] >= 31
+			    )
+			RETURN
+			DIVIDE(ParPrincipal, SUM(fact_loans[loan_amount_inr]), 0)
+		formatString: 0.00%
+
+	measure 'Gross NPA %' =
+			VAR NpaPrincipal =
+			    CALCULATE(
+			        SUM(fact_loans[loan_amount_inr]),
+			        fact_loans[max_dpd] >= 90
+			    )
+			RETURN
+			DIVIDE(NpaPrincipal, SUM(fact_loans[loan_amount_inr]), 0)
+		formatString: 0.00%
+
+	measure 'Weighted Avg Yield %' =
+			DIVIDE(
+			    SUMX(fact_loans, fact_loans[loan_amount_inr] * fact_loans[interest_rate_pct]),
+			    SUM(fact_loans[loan_amount_inr]),
+			    0
+			)
+		formatString: 0.00%
+
+	measure 'Estimated Credit Loss (Cr)' =
+			VAR LossInr =
+			    SUMX(
+			        fact_loans,
+			        SWITCH(
+			            TRUE(),
+			            fact_loans[max_dpd] >= 90, fact_loans[loan_amount_inr] * (1 - fact_loans[recovery_rate_pct]),
+			            fact_loans[max_dpd] >= 31, fact_loans[loan_amount_inr] * 0.25 * 0.40,
+			            0
+			        )
+			    )
+			RETURN
+			DIVIDE(LossInr, 10000000, 0)
+		formatString: #,0.00
+
+	measure 'Share of NPA Principal %' =
+			VAR BandNpa =
+			    CALCULATE(SUM(fact_loans[loan_amount_inr]), fact_loans[max_dpd] >= 90)
+			VAR TotalNpa =
+			    CALCULATE(SUM(fact_loans[loan_amount_inr]), ALL(fact_loans), fact_loans[max_dpd] >= 90)
+			RETURN
+			DIVIDE(BandNpa, TotalNpa, 0)
+		formatString: 0.00%
+
+	measure 'Total Loans' =
+			COUNTROWS(fact_loans)
+		formatString: #,0
+
+	column loan_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_id
+
+	column borrower_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: borrower_id
+
+	column origination_quarter
+		dataType: string
+		summarizeBy: none
+		sourceColumn: origination_quarter
+
+	column state
+		dataType: string
+		summarizeBy: none
+		sourceColumn: state
+
+	column employment_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: employment_type
+
+	column loan_purpose
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_purpose
+
+	column cibil_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cibil_band
+
+	column monthly_income_inr
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: monthly_income_inr
+
+	column loan_amount_inr
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: loan_amount_inr
+
+	column interest_rate_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: interest_rate_pct
+
+	column tenure_months
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: tenure_months
+
+	column dti_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: dti_pct
+
+	column max_dpd
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: max_dpd
+
+	column loan_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: loan_status
+
+	column recovery_rate_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: recovery_rate_pct
+
+	column dti_tier = IF(fact_loans[dti_pct] <= 35, "<=35% Healthy", IF(fact_loans[dti_pct] <= 50, "36-50% Moderate", ">50% Stressed"))
+		dataType: string
+		summarizeBy: none
+
+	partition fact_loans = m
+		mode: import
+		source =
+				let
+				 Source = Csv.Document(File.Contents(CsvPath), [Delimiter=",", Encoding=65001]),
+				 Head = Table.PromoteHeaders(Source),
+				 Typed = Table.TransformColumnTypes(Head, {{"loan_id", type text}, {"borrower_id", type text}, {"origination_quarter", type text}, {"state", type text}, {"employment_type", type text}, {"loan_purpose", type text}, {"cibil_band", type text}, {"monthly_income_inr", Int64.Type}, {"loan_amount_inr", Int64.Type}, {"interest_rate_pct", type number}, {"tenure_months", Int64.Type}, {"dti_pct", type number}, {"max_dpd", Int64.Type}, {"loan_status", type text}, {"recovery_rate_pct", type number}}, "en-US")
+				in
+				 Typed

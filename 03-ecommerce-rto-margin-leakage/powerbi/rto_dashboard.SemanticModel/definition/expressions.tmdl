@@ -1,0 +1,1 @@
+expression CsvPath = "C:\Users\User\.gemini\antigravity\scratch\nidhi-data-analyst-kit\projects\03-ecommerce-rto-margin-leakage\data\ecommerce_orders.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
